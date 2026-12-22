@@ -1,0 +1,22 @@
+[
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "فرشة نظافة", "itemEn": "Blinding Concrete", "specAr": "خرسانة سماكة 10 سم", "specEn": "10 cm concrete thickness" },
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "القواعد", "itemEn": "Foundations", "specAr": "لبشة أو قواعد حسب تقرير المكتب الهندسي", "specEn": "Raft or isolated footings per engineering report" },
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "نوع الأسمنت", "itemEn": "Cement Type", "specAr": "أسمنت مقاوم", "specEn": "Sulfate-resistant cement" },
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "عزل القواعد والحمامات والمطابخ", "itemEn": "Foundations & Wet Areas Insulation", "specAr": "عزل مائي", "specEn": "Waterproofing" },
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "عزل الأسطح", "itemEn": "Roof Insulation", "specAr": "عزل مائي وحراري", "specEn": "Water & thermal insulation" },
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "نوع العازل", "itemEn": "Insulation Material", "specAr": "بيتومين (بيوت مات) سماكة 4 مم", "specEn": "4 mm Bitumen membrane" },
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "المباني الداخلية", "itemEn": "Interior Walls", "specAr": "بلك أحمر", "specEn": "Red clay blocks" },
+  { "catAr": "مرحلة البناء – العظم", "catEn": "Structure Phase", "itemAr": "المباني الخارجية", "itemEn": "Exterior Walls", "specAr": "بلك معزول 20×40", "specEn": "20x40 insulated blocks" },
+  { "catAr": "الأعمال المعمارية", "catEn": "Architectural Works", "itemAr": "اللياسة", "itemEn": "Plastering", "specAr": "لياسة أسمنتية + بطحة الرياض بيضاء", "specEn": "Cement plaster + Riyadh white sand" },
+  { "catAr": "الأعمال المعمارية", "catEn": "Architectural Works", "itemAr": "أرضيات الأحواش والسطح", "itemEn": "Courtyard & Roof Flooring", "specAr": "سيراميك وطني عالي المقاومة", "specEn": "High-resistance national ceramic" },
+  { "catAr": "الأعمال المعمارية", "catEn": "Architectural Works", "itemAr": "أرضيات المواقف والقبو", "itemEn": "Parking & Basement Flooring", "specAr": "سيراميك وطني أو آيبوكسي", "specEn": "National ceramic or epoxy" },
+  { "catAr": "الأعمال المعمارية", "catEn": "Architectural Works", "itemAr": "أرضيات داخل الشقة والجدران", "itemEn": "Apartment Floors & Walls", "specAr": "سيراميك وطني نخب أول", "specEn": "First-grade national ceramic" },
+  { "catAr": "الأعمال الكهربائية", "catEn": "Electrical Works", "itemAr": "الكابلات", "itemEn": "Cables", "specAr": "منتج وطني (الفنار أو ما يعادلها)", "specEn": "National product (Alfanar or equivalent)" },
+  { "catAr": "الأعمال الكهربائية", "catEn": "Electrical Works", "itemAr": "القواطع والطبلون", "itemEn": "Breakers & Panels", "specAr": "قاطع الترا / طبلون الفنار أو MK الإنجليزية", "specEn": "Ultra breakers / Alfanar or MK UK panels" },
+  { "catAr": "الأعمال الكهربائية", "catEn": "Electrical Works", "itemAr": "الأفياش ومراوح الشفط", "itemEn": "Outlets & Exhaust Fans", "specAr": "شركات معتمدة بضمانات تصل لسنتين", "specEn": "Certified brands with up to 2-year warranty" },
+  { "catAr": "الأعمال الصحية", "catEn": "Plumbing Works", "itemAr": "أطقم الحمامات", "itemEn": "Sanitary Ware", "specAr": "خزف سعودي أبيض (500 ريال للطقم)", "specEn": "White Saudi Ceramics (500 SAR/set)" },
+  { "catAr": "الأعمال الصحية", "catEn": "Plumbing Works", "itemAr": "مواسير الصرف ومحابس الدفن", "itemEn": "Drainage & Concealed Valves", "specAr": "خليجي 8 بوصة سماكة 7 ملم / محابس ألماني", "specEn": "Khaleeji 8-inch 7mm pipes / German valves" },
+  { "catAr": "أعمال الجبس والدهانات", "catEn": "Gypsum & Paints", "itemAr": "الأسقف والدهانات", "itemEn": "Ceilings & Paints", "specAr": "سقف ساقط للمداخل والصالات / دهانات جوتن أو ما يعادلها", "specEn": "Dropped gypsum ceilings / Jotun paints or equivalent" },
+  { "catAr": "الأعمال الخشبية والألمنيوم", "catEn": "Wood & Aluminum", "itemAr": "الأبواب والنوافذ", "itemEn": "Doors & Windows", "specAr": "أبواب حشو WPC / ألمنيوم وطني وشبك أمريكي", "specEn": "WPC filled doors / National aluminum & US mesh" },
+  { "catAr": "المصاعد", "catEn": "Elevators", "itemAr": "النظام", "itemEn": "System", "specAr": "فل أوتوماتيك", "specEn": "Full automatic" }
+]

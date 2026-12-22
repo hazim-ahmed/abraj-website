@@ -1,0 +1,81 @@
+/* متغيرات التصميم الأساسية — شركة أبراج الرفاهية القابضة */
+:root {
+  --color-deep-navy: #0F1C2E;
+  --color-navy-elevated: #1A293D;
+  --color-warm-sand: #C8A97E;
+  --color-off-white: #F7F5F1;
+  --color-surface: #FFFFFF;
+  --color-stone-gray: #8A8F98;
+  --color-muted: #5C5E64;
+  --color-border-subtle: #E4E2DE;
+  --color-border-navy: #243144;
+  --color-success: #2E6F40;
+  --color-whatsapp: #1E7E45;
+  --radius-arch: 4px;
+  --font-ar: "IBM Plex Sans Arabic", sans-serif;
+  --font-en: "Inter", sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-off-white);
+  color: var(--color-deep-navy);
+  font-family: var(--font-ar);
+}
+
+html[lang="en"] body {
+  font-family: var(--font-en), var(--font-ar);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* عكس الأسهم تلقائياً في الاتجاه الإنجليزي */
+html[dir="ltr"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* ظل خفيف عند التمرير على البطاقات حسب نظام Stitch */
+.card-hover-shadow {
+  transition: box-shadow 250ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease-out;
+}
+.card-hover-shadow:hover {
+  box-shadow: 0 12px 32px rgba(15, 28, 46, 0.08);
+}
+
+/* حركات ظهور ناعمة عند التمرير مع احترام prefers-reduced-motion */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 450ms cubic-bezier(0.2, 0, 0, 1), transform 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ضمان أهداف لمس لا تقل عن 44px */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}

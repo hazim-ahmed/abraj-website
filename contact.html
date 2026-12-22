@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا — شركة أبراج الرفاهية القابضة</title>
+  <meta name="description" content="تواصل مع شركة أبراج الرفاهية القابضة في جدة — حي الواحة عبر الهاتف أو البريد الإلكتروني أو الواتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="assets/js/theme-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-off-white text-on-off-white font-body antialiased">
+  <header id="site-header"></header>
+
+  <main class="pt-[88px]">
+    <section class="bg-deep-navy text-surface py-16 lg:py-20">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin">
+        <div class="font-label text-label-sm text-stone-gray mb-3">
+          <a href="index.html" class="hover:text-warm-sand" data-i18n="navHome">الرئيسية</a>
+          <span class="mx-2">/</span>
+          <span class="text-warm-sand" data-i18n="navContact">تواصل معنا</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg mb-3" data-i18n="cTitle">تواصل مع مستشارينا العقاريين</h1>
+        <p class="font-body text-body-md lg:text-body-lg text-stone-gray max-w-2xl" data-i18n="cSub">
+          فريقنا جاهز للإجابة على استفساراتكم، وتنسيق المعاينات الميدانية لمشاريعنا في جدة.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Form -->
+        <div class="lg:col-span-7 bg-surface border border-border-subtle rounded p-gutter-xl lg:p-gutter-2xl">
+          <span class="font-label text-label-sm text-warm-sand" data-i18n="fTag">أرسل استفسارك</span>
+          <h2 class="font-headline text-headline-md mt-1 mb-6" data-i18n="fTitle">نموذج التواصل المباشر</h2>
+
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-name" class="block font-label text-label-sm mb-1" data-i18n="lblName">الاسم الكامل</label>
+                <input id="f-name" type="text" required data-i18n-placeholder="phName" placeholder="أدخل اسمك الكامل"
+                  class="w-full min-h-[44px] rounded border-border-subtle bg-off-white px-4 focus:border-warm-sand focus:ring-warm-sand" />
+              </div>
+              <div>
+                <label for="f-phone" class="block font-label text-label-sm mb-1" data-i18n="lblPhone">رقم الجوال</label>
+                <input id="f-phone" type="tel" dir="ltr" required placeholder="+966 53 987 1839"
+                  class="w-full min-h-[44px] rounded border-border-subtle bg-off-white px-4 focus:border-warm-sand focus:ring-warm-sand" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-email" class="block font-label text-label-sm mb-1" data-i18n="lblEmail">البريد الإلكتروني</label>
+                <input id="f-email" type="email" dir="ltr" required placeholder="name@example.com"
+                  class="w-full min-h-[44px] rounded border-border-subtle bg-off-white px-4 focus:border-warm-sand focus:ring-warm-sand" />
+              </div>
+              <div>
+                <label for="f-type" class="block font-label text-label-sm mb-1" data-i18n="lblType">نوع الاستفسار</label>
+                <select id="f-type" class="w-full min-h-[44px] rounded border-border-subtle bg-off-white px-4 focus:border-warm-sand focus:ring-warm-sand">
+                  <option value="unit" data-i18n="optUnit">حجز أو معاينة وحدة سكنية</option>
+                  <option value="invest" data-i18n="optInvest">استفسار استثماري</option>
+                  <option value="general" data-i18n="optGeneral">استفسار عام</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="f-msg" class="block font-label text-label-sm mb-1" data-i18n="lblMsg">الرسالة</label>
+              <textarea id="f-msg" rows="4" required data-i18n-placeholder="phMsg" placeholder="اذكر المشروع أو تفاصيل استفسارك..."
+                class="w-full rounded border-border-subtle bg-off-white p-4 focus:border-warm-sand focus:ring-warm-sand"></textarea>
+            </div>
+            <button type="submit" class="touch-target px-8 py-3 bg-warm-sand text-on-warm-sand font-label text-label-lg rounded hover:bg-warm-sand/90 transition-colors" data-i18n="btnSend">
+              إرسال الطلب
+            </button>
+            <p id="contact-feedback" class="font-label text-label-sm hidden mt-2"></p>
+          </form>
+        </div>
+
+        <!-- Info & Map -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-surface border border-border-subtle rounded p-gutter-xl space-y-5">
+            <div>
+              <div class="font-label text-label-sm text-on-surface-muted" data-i18n="infoPhone">الهاتف والواتساب</div>
+              <a href="tel:+966539871839" dir="ltr" class="font-metric text-headline-md tabular-nums text-on-surface hover:text-warm-sand">+966 53 987 1839</a>
+            </div>
+            <div class="border-t border-border-subtle pt-4">
+              <div class="font-label text-label-sm text-on-surface-muted" data-i18n="infoEmail">البريد الإلكتروني</div>
+              <a href="mailto:abraj.l.h.c@gmail.com" class="font-metric text-body-lg text-on-surface hover:text-warm-sand">abraj.l.h.c@gmail.com</a>
+            </div>
+            <div class="border-t border-border-subtle pt-4">
+              <div class="font-label text-label-sm text-on-surface-muted" data-i18n="infoAddr">المقر الرئيسي</div>
+              <div class="font-body text-body-md text-on-surface mt-1" data-i18n="infoAddrVal">جدة — حي الواحة — الرمز البريدي 23354</div>
+            </div>
+            <div class="border-t border-border-subtle pt-4">
+              <div class="font-label text-label-sm text-on-surface-muted" data-i18n="infoSocial">التواصل الاجتماعي</div>
+              <a href="https://x.com/abraj_alrafahia" target="_blank" rel="noopener noreferrer" class="font-metric text-body-md text-warm-sand hover:underline">X: @abraj_alrafahia</a>
+            </div>
+          </div>
+
+          <div class="bg-deep-navy text-surface rounded p-gutter-xl">
+            <h3 class="font-headline text-headline-md mb-2" data-i18n="mapTitle">موقع الشركة على الخريطة</h3>
+            <p class="font-body text-label-sm text-stone-gray mb-4" data-i18n="mapSub">جدة — حي الواحة (23354)</p>
+            <a href="https://maps.app.goo.gl/9WicjHifZ52smMec8" target="_blank" rel="noopener noreferrer"
+              class="touch-target inline-flex items-center justify-center w-full bg-warm-sand text-on-warm-sand font-label text-label-lg rounded hover:bg-warm-sand/90 transition-colors" data-i18n="mapBtn">
+              فتح الموقع في خرائط Google
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.PAGE_I18N = {
+      ar: {
+        pageTitle: 'تواصل معنا — شركة أبراج الرفاهية القابضة',
+        cTitle: 'تواصل مع مستشارينا العقاريين',
+        cSub: 'فريقنا جاهز للإجابة على استفساراتكم، وتنسيق المعاينات الميدانية لمشاريعنا في جدة.',
+        fTag: 'أرسل استفسارك',
+        fTitle: 'نموذج التواصل المباشر',
+        lblName: 'الاسم الكامل',
+        phName: 'أدخل اسمك الكامل',
+        lblPhone: 'رقم الجوال',
+        lblEmail: 'البريد الإلكتروني',
+        lblType: 'نوع الاستفسار',
+        optUnit: 'حجز أو معاينة وحدة سكنية',
+        optInvest: 'استفسار استثماري',
+        optGeneral: 'استفسار عام',
+        lblMsg: 'الرسالة',
+        phMsg: 'اذكر المشروع أو تفاصيل استفسارك...',
+        btnSend: 'إرسال الطلب',
+        infoPhone: 'الهاتف والواتساب',
+        infoEmail: 'البريد الإلكتروني',
+        infoAddr: 'المقر الرئيسي',
+        infoAddrVal: 'جدة — حي الواحة — الرمز البريدي 23354',
+        infoSocial: 'التواصل الاجتماعي',
+        mapTitle: 'موقع الشركة على الخريطة',
+        mapSub: 'جدة — حي الواحة (23354)',
+        mapBtn: 'فتح الموقع في خرائط Google',
+      },
+      en: {
+        pageTitle: 'Contact Us — Luxury Towers Holding Company',
+        cTitle: 'Contact Our Real Estate Advisors',
+        cSub: 'Our team is ready to answer your questions and arrange site visits for our projects in Jeddah.',
+        fTag: 'Send Inquiry',
+        fTitle: 'Direct Contact Form',
+        lblName: 'Full Name',
+        phName: 'Enter your full name',
+        lblPhone: 'Mobile Number',
+        lblEmail: 'Email Address',
+        lblType: 'Inquiry Type',
+        optUnit: 'Unit Booking or Viewing',
+        optInvest: 'Investment Inquiry',
+        optGeneral: 'General Inquiry',
+        lblMsg: 'Message',
+        phMsg: 'Mention the project or inquiry details...',
+        btnSend: 'Send Request',
+        infoPhone: 'Phone & WhatsApp',
+        infoEmail: 'Email',
+        infoAddr: 'Headquarters',
+        infoAddrVal: 'Jeddah — Al-Wahah District — 23354',
+        infoSocial: 'Social Media',
+        mapTitle: 'Company Location on Map',
+        mapSub: 'Jeddah — Al-Wahah (23354)',
+        mapBtn: 'Open in Google Maps',
+      },
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-form');
+      const fb = document.getElementById('contact-feedback');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const lang = window.getSiteLang();
+        const name = document.getElementById('f-name').value.trim();
+        const phone = document.getElementById('f-phone').value.trim().replace(/\s+/g, '');
+        const email = document.getElementById('f-email').value.trim();
+        const msg = document.getElementById('f-msg').value.trim();
+
+        const validPhone = /^(?:\+?9665\d{8}|05\d{8})$/.test(phone);
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        fb.classList.remove('hidden', 'text-red-600', 'text-success');
+        if (name.length < 2 || !validPhone || !validEmail || msg.length < 5) {
+          fb.classList.add('text-red-600');
+          fb.textContent = lang === 'ar'
+            ? 'يرجى التأكد من صحة الاسم، رقم الجوال السعودي (05XXXXXXXX)، البريد الإلكتروني، ونص الرسالة.'
+            : 'Please verify your name, Saudi mobile number (05XXXXXXXX), email address, and message.';
+          return;
+        }
+        fb.classList.add('text-success');
+        fb.textContent = lang === 'ar'
+          ? 'تم استلام رسالتك بنجاح. سيتواصل معك فريقنا في أقرب وقت.'
+          : 'Your message has been received. Our team will contact you shortly.';
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المشاريع — شركة أبراج الرفاهية القابضة</title>
+  <meta name="description" content="استعرض جميع مشاريع شركة أبراج الرفاهية القابضة السكنية في جدة: حي الياقوت أبحر الشمالية، حي الواحة، ومخطط شمس العروس." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="assets/js/theme-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-off-white text-on-off-white font-body antialiased">
+  <header id="site-header"></header>
+
+  <main class="pt-[88px]">
+    <section class="bg-deep-navy text-surface py-16 lg:py-20">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin">
+        <div class="font-label text-label-sm text-stone-gray mb-3">
+          <a href="index.html" class="hover:text-warm-sand" data-i18n="navHome">الرئيسية</a>
+          <span class="mx-2">/</span>
+          <span class="text-warm-sand" data-i18n="navProjects">المشاريع</span>
+        </div>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg mb-3" data-i18n="projPageTitle">محفظة مشاريعنا العقارية</h1>
+        <p class="font-body text-body-md lg:text-body-lg text-stone-gray max-w-2xl" data-i18n="projPageSub">
+          7 مشاريع سكنية في مدينة جدة بإجمالي 183 وحدة سكنية، مصممة ومنفذة وفق أعلى معايير الجودة الهندسية.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="bg-surface border-b border-border-subtle sticky top-[88px] z-30">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="filter-status" class="min-h-[44px] rounded border-border-subtle bg-off-white font-label text-label-sm px-4 focus:border-warm-sand focus:ring-warm-sand">
+            <option value="all" data-i18n="optAllStatus">الحالة: الكل</option>
+            <option value="available" data-i18n="optAvail">متاح للبيع</option>
+            <option value="completed" data-i18n="optDone">مكتمل ومباع</option>
+          </select>
+          <select id="filter-district" class="min-h-[44px] rounded border-border-subtle bg-off-white font-label text-label-sm px-4 focus:border-warm-sand focus:ring-warm-sand">
+            <option value="all" data-i18n="optAllDist">الحي: الكل</option>
+            <option value="الياقوت" data-i18n="optYaqout">حي الياقوت — أبحر الشمالية</option>
+            <option value="الواحة" data-i18n="optWahah">حي الواحة — مخطط الفهد</option>
+            <option value="شمس العروس" data-i18n="optShams">مخطط شمس العروس</option>
+          </select>
+        </div>
+        <div class="font-label text-label-sm text-on-surface-muted tabular-nums" id="projects-count"></div>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-12 lg:py-20">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.PAGE_I18N = {
+      ar: {
+        pageTitle: 'المشاريع — شركة أبراج الرفاهية القابضة',
+        projPageTitle: 'محفظة مشاريعنا العقارية',
+        projPageSub: '7 مشاريع سكنية في مدينة جدة بإجمالي 183 وحدة سكنية، مصممة ومنفذة وفق أعلى معايير الجودة الهندسية.',
+        optAllStatus: 'الحالة: الكل',
+        optAvail: 'متاح للبيع',
+        optDone: 'مكتمل ومباع',
+        optAllDist: 'الحي: الكل',
+        optYaqout: 'حي الياقوت — أبحر الشمالية',
+        optWahah: 'حي الواحة — مخطط الفهد',
+        optShams: 'مخطط شمس العروس',
+      },
+      en: {
+        pageTitle: 'Projects — Luxury Towers Holding Company',
+        projPageTitle: 'Our Real Estate Portfolio',
+        projPageSub: '7 residential developments across Jeddah totaling 183 units, built to certified engineering standards.',
+        optAllStatus: 'Status: All',
+        optAvail: 'Available for Sale',
+        optDone: 'Completed & Sold',
+        optAllDist: 'District: All',
+        optYaqout: 'Al-Yaqout — North Obhur',
+        optWahah: 'Al-Wahah — Al-Fahd Plan',
+        optShams: 'Shams Al-Arous Plan',
+      },
+    };
+
+    let projectsList = [];
+    function applyFilters() {
+      const status = document.getElementById('filter-status').value;
+      const dist = document.getElementById('filter-district').value;
+      const lang = window.getSiteLang();
+      const filtered = projectsList.filter((p) => {
+        const okStatus = status === 'all' || p.status === status;
+        const okDist = dist === 'all' || p.districtAr.includes(dist) || p.nameAr.includes(dist);
+        return okStatus && okDist;
+      });
+      document.getElementById('projects-grid').innerHTML = filtered.map(window.renderProjectCard).join('');
+      document.getElementById('projects-count').textContent =
+        lang === 'ar' ? `عرض ${filtered.length} من ${projectsList.length} مشاريع` : `Showing ${filtered.length} of ${projectsList.length} projects`;
+    }
+
+    window.onPageLanguageChange = applyFilters;
+    document.addEventListener('DOMContentLoaded', async () => {
+      projectsList = await window.loadProjects();
+      document.getElementById('filter-status').addEventListener('change', applyFilters);
+      document.getElementById('filter-district').addEventListener('change', applyFilters);
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

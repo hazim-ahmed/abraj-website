@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل المشروع — شركة أبراج الرفاهية القابضة</title>
+  <meta name="description" content="تفاصيل المشروع السكني، المساحات، عدد الوحدات المتاحة، والمواصفات الفنية من شركة أبراج الرفاهية القابضة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="assets/js/theme-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-off-white text-on-off-white font-body antialiased">
+  <header id="site-header"></header>
+
+  <main class="pt-[88px]" id="project-detail-root">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin py-24 text-center font-label text-on-surface-muted" data-i18n="loading">جاري تحميل بيانات المشروع...</div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.PAGE_I18N = {
+      ar: { pageTitle: 'تفاصيل المشروع — شركة أبراج الرفاهية القابضة', loading: 'جاري تحميل بيانات المشروع...' },
+      en: { pageTitle: 'Project Details — Luxury Towers Holding Company', loading: 'Loading project details...' },
+    };
+
+    let allProjects = [];
+    let activeProject = null;
+
+    function renderProjectDetail() {
+      const root = document.getElementById('project-detail-root');
+      if (!root || !activeProject) return;
+      const p = activeProject;
+      const lang = window.getSiteLang();
+      const name = lang === 'ar' ? p.nameAr : p.nameEn;
+      const district = lang === 'ar' ? `${p.districtAr} — ${p.cityAr}` : `${p.districtEn} — ${p.cityEn}`;
+      const status = lang === 'ar' ? p.statusAr : p.statusEn;
+      const summary = lang === 'ar' ? p.summaryAr : p.summaryEn;
+      const price = lang === 'ar' ? p.priceAr : p.priceEn;
+      const delivery = lang === 'ar' ? p.deliveryAr : p.deliveryEn;
+      const features = lang === 'ar' ? p.featuresAr : p.featuresEn;
+      const landmarks = lang === 'ar' ? p.landmarksAr : p.landmarksEn;
+      const isCompleted = p.status === 'completed';
+
+      document.title = `${name} — ${lang === 'ar' ? 'شركة أبراج الرفاهية القابضة' : 'Luxury Towers Holding'}`;
+
+      const similar = allProjects.filter((x) => x.id !== p.id).slice(0, 3);
+      const waMsg = encodeURIComponent(
+        lang === 'ar' ? `السلام عليكم، أرغب بالاستفسار عن ${p.nameAr}` : `Hello, I would like to inquire about ${p.nameEn}`
+      );
+
+      root.innerHTML = `
+        <section class="bg-deep-navy text-surface py-12">
+          <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin">
+            <div class="font-label text-label-sm text-stone-gray mb-3">
+              <a href="index.html" class="hover:text-warm-sand">${window.t('navHome')}</a>
+              <span class="mx-2">/</span>
+              <a href="projects.html" class="hover:text-warm-sand">${window.t('navProjects')}</a>
+              <span class="mx-2">/</span>
+              <span class="text-warm-sand">${name}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg">${name}</h1>
+              <span class="px-3 py-1 rounded font-label text-label-sm ${isCompleted ? 'bg-navy-elevated border border-border-navy' : 'bg-success'}">${status}</span>
+            </div>
+            <p class="font-body text-body-md text-stone-gray flex items-center gap-2">
+              <svg class="w-4 h-4 text-warm-sand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+              <span>${district}</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="py-10 bg-surface border-b border-border-subtle">
+          <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin">
+            <img id="main-gallery-img" src="${p.image}" alt="${name}" class="w-full aspect-[16/9] max-h-[540px] object-cover rounded border border-border-subtle mb-4" />
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+              ${p.gallery
+                .map(
+                  (img, idx) => `
+                <button type="button" onclick="document.getElementById('main-gallery-img').src='${img}'" class="aspect-[16/10] rounded overflow-hidden border border-border-subtle hover:border-warm-sand focus-visible:ring-2 focus-visible:ring-warm-sand">
+                  <img src="${img}" alt="${name} ${idx + 1}" loading="lazy" class="w-full h-full object-cover" />
+                </button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="py-14">
+          <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <div class="lg:col-span-8 space-y-12">
+              <div>
+                <h2 class="font-headline text-headline-md mb-3">${lang === 'ar' ? 'نظرة عامة' : 'Overview'}</h2>
+                <p class="font-body text-body-md text-on-surface-muted leading-relaxed mb-6">${summary}</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div class="bg-surface border border-border-subtle rounded p-4">
+                    <div class="font-label text-label-sm text-on-surface-muted">${lang === 'ar' ? 'إجمالي الوحدات' : 'Total Units'}</div>
+                    <div class="font-metric text-headline-md tabular-nums mt-1">${p.totalUnits}</div>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded p-4">
+                    <div class="font-label text-label-sm text-on-surface-muted">${lang === 'ar' ? 'المساحات (م²)' : 'Areas (m²)'}</div>
+                    <div class="font-metric text-headline-md tabular-nums mt-1">${p.minArea} - ${p.maxArea}</div>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded p-4">
+                    <div class="font-label text-label-sm text-on-surface-muted">${lang === 'ar' ? 'الأدوار' : 'Floors'}</div>
+                    <div class="font-metric text-headline-md tabular-nums mt-1">${p.floors}${p.annex ? (lang === 'ar' ? ' + ملحق' : ' + Annex') : ''}</div>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded p-4">
+                    <div class="font-label text-label-sm text-on-surface-muted">${lang === 'ar' ? 'حالة التسليم' : 'Handover'}</div>
+                    <div class="font-label text-label-lg text-warm-sand mt-1">${delivery}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="font-headline text-headline-md mb-4">${lang === 'ar' ? 'المميزات والمواصفات' : 'Features & Specifications'}</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${features
+                    .map(
+                      (f) => `
+                    <div class="bg-surface border border-border-subtle rounded p-4 flex items-center gap-3">
+                      <svg class="w-5 h-5 text-warm-sand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7"/></svg>
+                      <span class="font-label text-label-sm">${f}</span>
+                    </div>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div>
+                <h2 class="font-headline text-headline-md mb-3">${lang === 'ar' ? 'نسبة الإنجاز وحالة الوحدات' : 'Completion & Unit Availability'}</h2>
+                <div class="bg-surface border border-border-subtle rounded p-gutter-lg">
+                  <div class="flex justify-between font-label text-label-sm mb-2">
+                    <span>${lang === 'ar' ? 'نسبة الإنجاز الإنشائي' : 'Construction Progress'}</span>
+                    <span class="font-metric tabular-nums">${p.completionPercent}%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-off-white rounded overflow-hidden mb-4">
+                    <div class="h-full bg-warm-sand" style="width:${p.completionPercent}%"></div>
+                  </div>
+                  <div class="flex flex-wrap gap-6 font-label text-label-sm">
+                    <span class="text-success tabular-nums">${lang === 'ar' ? 'متاح:' : 'Available:'} ${p.availableUnits}</span>
+                    <span class="text-warm-sand tabular-nums">${lang === 'ar' ? 'محجوز:' : 'Reserved:'} ${p.reservedUnits}</span>
+                    <span class="text-on-surface-muted tabular-nums">${lang === 'ar' ? 'مباع:' : 'Sold:'} ${p.soldUnits}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="font-headline text-headline-md mb-3">${lang === 'ar' ? 'الموقع والمعالم' : 'Location'}</h2>
+                <div class="bg-surface border border-border-subtle rounded p-gutter-lg space-y-2">
+                  ${landmarks
+                    .map(
+                      (lm) => `
+                    <div class="flex justify-between font-body text-label-sm py-1 border-b border-border-subtle last:border-0">
+                      <span>${lm.name}</span>
+                      <span class="text-on-surface-muted">${lm.distance}</span>
+                    </div>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4">
+              <div class="bg-surface border border-border-subtle rounded p-gutter-xl sticky top-[112px]">
+                <div class="font-label text-label-sm text-on-surface-muted mb-1">${lang === 'ar' ? 'السعر' : 'Price'}</div>
+                <div class="font-headline text-headline-md text-on-surface mb-4">${price}</div>
+                <div class="font-body text-label-sm text-on-surface-muted mb-6 pb-4 border-b border-border-subtle">
+                  ${lang === 'ar' ? `عدد الغرف المتوفرة: ${p.roomsRange} غرف` : `Available Rooms: ${p.roomsRange} rooms`}
+                </div>
+                <div class="space-y-3">
+                  <a href="contact.html" class="touch-target w-full inline-flex items-center justify-center bg-warm-sand text-on-warm-sand font-label text-label-lg rounded hover:bg-warm-sand/90 transition-colors">
+                    ${lang === 'ar' ? 'احجز استشارة أو معاينة' : 'Book a Viewing'}
+                  </a>
+                  <a href="https://wa.me/966539871839?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                    class="touch-target w-full inline-flex items-center justify-center bg-whatsapp text-on-whatsapp font-label text-label-lg rounded hover:opacity-90 transition-opacity">
+                    ${lang === 'ar' ? 'استفسر عبر واتساب' : 'Inquire via WhatsApp'}
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="py-14 bg-surface border-t border-border-subtle">
+          <div class="max-w-[1440px] mx-auto px-gutter-lg xl:px-page-margin">
+            <h2 class="font-headline text-headline-md mb-gutter-lg">${lang === 'ar' ? 'مشاريع مشابهة' : 'Similar Projects'}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              ${similar.map(window.renderProjectCard).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    window.onPageLanguageChange = renderProjectDetail;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      allProjects = await window.loadProjects();
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      activeProject = allProjects.find((x) => x.id === id) || allProjects[0];
+      renderProjectDetail();
+    });
+  </script>
+</body>
+</html>
